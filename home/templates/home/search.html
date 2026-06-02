@@ -1,0 +1,70 @@
+{% load static %}
+<html>
+<head>
+    <title>Add User</title>
+    <link rel="stylesheet" href="{% static 'home/css/bootstrap.min.css' %}">
+</head>
+<body>
+<div class="container mt-5">
+<div class="card mx-auto shadow" style="width: 400px;">
+<div class="card-body bg-warning">
+<h1><center><u>Search User</u></center></h1><br><br>
+<form method="GET" action="{% url 'search_user' %}">
+    <input type="text" name="q" placeholder="Enter name or contact">
+    <button type="submit" class="btn btn-primary" >Search</button>
+    <a href="{% url 'add_user' %}">
+    <button type="button" class="btn btn-success">Back</button>
+    </a>
+    </form>
+<div class="container mt-5">
+<div class="card mx-auto shadow" style="width: 300px;">
+<div class="card-body bg-light">
+ {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% if users %}
+    {% for user in users %}
+    <div class="card mb-3 p-2">
+    <h3><u><center>{{ user.name }} Details</center></u></h3>
+    <hr>
+    <p>ID: {{ user.custom_id }}</p>
+    <p>Name: {{ user.name }}</p>
+    <p>Contact: {{ user.contact }}</p>
+    <p>Date: {{ user.date }}</p>
+
+    <details>
+        <summary><u class="btn btn-success">Show Photo</u></summary><br>
+        {% if user.photo %}
+            <img src="{{ user.photo.url }}" width="100">
+            <a href="{{ user.photo.url }}" download><br><br>
+            <button class="btn btn-primary">Download Photo</button>
+            </a>
+        {% else %}
+            <p>No Photo</p>
+        {% endif %}
+    </details>
+    <hr>
+    <form action="{% url 'delete_user' user.id %}" method="POST"
+      onsubmit="return confirm('Are you sure you want to delete this user?')">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger w-100">
+        Delete User
+    </button>
+    </form>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+{% elif request.GET.q %}
+    <p class="text-danger"><b>❌ Data not found</b></p>
+{% endif %}
+</div>
+</div>
+</div>
+</body>
+</html>

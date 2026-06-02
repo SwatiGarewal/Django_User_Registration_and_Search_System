@@ -1,0 +1,38 @@
+{% load static %}
+<html>
+<head>
+    <title>Add User</title>
+    <link rel="stylesheet" href="{% static 'home/css/bootstrap.min.css' %}">
+</head>
+<body>
+
+<div class="container mt-5">
+<div class="card mx-auto shadow" style="width: 400px;">
+<div class="card-body bg-warning">
+<h1><center><u>Add User Details</u></center></h1><br><br>
+ {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h6>
+    Name:    <input type="text" name="name"><br><br>
+    Contact: <input type="text" name="contact"><br><br>
+    Date:    <input type="date" name="date"><br><br>
+    Photo:   <input type="file" name="photo"><br><br>
+    </h6>
+    <span>
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <a href="/search/"><button type="button" class="btn btn-success">Go to Search</button></a>
+    </span>
+</form>
+</div>
+</div>
+</div>
+</body>
+</html>
+
